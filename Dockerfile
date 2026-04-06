@@ -26,9 +26,13 @@ RUN python data_pipeline.py
 # Expose the port HF Spaces expects
 EXPOSE 7860
 
-# Launch Voila with gridstack template
+# Force Jupyter to trust the notebook so widgets can execute JS
+RUN jupyter trust app.ipynb
+
+# Launch Voila with relaxed iframe security and gridstack template
 CMD ["voila", "app.ipynb", \
      "--port=7860", \
      "--no-browser", \
      "--Voila.ip=0.0.0.0", \
+     "--Voila.tornado_settings={'headers':{'Content-Security-Policy':'frame-ancestors *'}}", \
      "--template=gridstack"]
