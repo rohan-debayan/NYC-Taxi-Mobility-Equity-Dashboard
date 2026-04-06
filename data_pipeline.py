@@ -5,7 +5,7 @@ import pandas as pd
 import leafmap
 
 # DuckDB connection & extensions
-con = duckdb.connect()
+con = duckdb.connect('processed_dashboard.db')
 con.install_extension("httpfs")
 con.load_extension("httpfs")
 con.install_extension("spatial")
@@ -58,6 +58,7 @@ baseline_df = con.sql("""
         ROUND(100.0 * SUM(popn_black) / SUM(popn_total), 2) AS baseline_black_pct
     FROM nyc_data.nyc_census_blocks
 """).df()
+con.sql("CREATE OR REPLACE TABLE city_baselines AS SELECT * FROM baseline_df")
 
 baseline_white: float = float(baseline_df["baseline_white_pct"].iloc[0]) / 100.0
 baseline_black: float = float(baseline_df["baseline_black_pct"].iloc[0]) / 100.0

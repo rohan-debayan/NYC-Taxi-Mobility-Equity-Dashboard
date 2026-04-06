@@ -19,8 +19,9 @@ COPY data_pipeline.py .
 COPY dashboard_helpers.py .
 COPY app.ipynb .
 
-# Pre-download nyc_data.db so it's baked into the image
+# Pre-download databases so it's baked into the image
 RUN python -c "import leafmap; leafmap.download_file('https://opengeos.org/data/duckdb/nyc_data.db.zip', unzip=True, overwrite=True)"
+RUN python data_pipeline.py
 
 # Expose the port HF Spaces expects
 EXPOSE 7860
