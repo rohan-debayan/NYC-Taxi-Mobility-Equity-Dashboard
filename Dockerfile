@@ -31,5 +31,4 @@ CMD ["voila", "app.ipynb", \
      "--port=7860", \
      "--no-browser", \
      "--Voila.ip=0.0.0.0", \
-     "--VoilaConfiguration.enable_nbextensions=True", \
      "--template=gridstack"]
