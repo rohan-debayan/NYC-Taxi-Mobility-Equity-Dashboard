@@ -15,7 +15,7 @@ con.load_extension("spatial")
 TAXI_ZONES_URL = (
     "https://data.source.coop/cholmes/nyc-taxi-zones/taxi_zones.parquet"
 )
-con.sql(f"CREATE OR REPLACE TABLE taxi_zones AS SELECT * FROM '{TAXI_ZONES_URL}'")
+con.sql(f"CREATE OR REPLACE VIEW taxi_zones AS SELECT * FROM '{TAXI_ZONES_URL}'")
 
 # NYC census blocks 
 DB_PATH = pathlib.Path("nyc_data.db")
@@ -32,7 +32,7 @@ con.execute("ATTACH 'nyc_data.db' AS nyc_data (READ_ONLY)")
 con.sql("""
     CREATE OR REPLACE TABLE taxi_zones_utm AS
     SELECT * EXCLUDE (geometry),
-        ST_Transform(geometry, 'EPSG:2263', 'EPSG:26918') AS geometry
+        ST_GeomFromWKB(ST_AsWKB(ST_Transform(geometry, 'EPSG:2263', 'EPSG:26918'))) AS geometry
     FROM taxi_zones
 """)
 
